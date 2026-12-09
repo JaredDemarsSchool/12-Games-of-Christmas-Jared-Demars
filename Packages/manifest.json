@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "com.gamebayoumy.zed-unity": "https://github.com/GameBayoumy/zed-unity.git?path=/packages/com.gamebayoumy.zed-unity",
     "com.unity.2d.animation": "13.0.6",
     "com.unity.2d.aseprite": "3.0.2",
     "com.unity.2d.psdimporter": "12.0.2",

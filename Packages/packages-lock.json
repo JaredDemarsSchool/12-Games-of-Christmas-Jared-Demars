@@ -1,5 +1,14 @@
 {
   "dependencies": {
+    "com.gamebayoumy.zed-unity": {
+      "version": "https://github.com/GameBayoumy/zed-unity.git?path=/packages/com.gamebayoumy.zed-unity",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {
+        "com.unity.ide.visualstudio": "2.0.27"
+      },
+      "hash": "dce33eca9db982df39721841ca935046ae19ca89"
+    },
     "com.unity.2d.animation": {
       "version": "13.0.6",
       "depth": 0,
@@ -145,8 +154,8 @@
       "url": "https://packages.unity.com"
     },
     "com.unity.ide.visualstudio": {
-      "version": "2.0.26",
-      "depth": 0,
+      "version": "2.0.27",
+      "depth": 1,
       "source": "registry",
       "dependencies": {
         "com.unity.test-framework": "1.1.33"
