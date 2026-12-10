@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Coal
   - Present
+  - Text
   layers:
   - Default
   - TransparentFX
