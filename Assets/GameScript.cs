@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class GameScript : MonoBehaviour
@@ -10,13 +11,16 @@ public class GameScript : MonoBehaviour
     GameObject player;
     private const float playerMovementSpeed = 5;
 
+    public GameObject endText;
+
     float timer;
+    uint score;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        // InitStartScene();
-        InitGameplayScene();
+        InitStartScene();
+        // InitGameplayScene();
     }
 
     // Update is called once per frame
@@ -24,7 +28,15 @@ public class GameScript : MonoBehaviour
     {
         HandleInput();
         if (scene == "gameplay")
-            timer -= Time.deltaTime;
+            UpdateGameplayScene();
+    }
+
+    private void UpdateGameplayScene()
+    {
+        if (timer <= 0)
+            InitEndScene();
+        GameObject.FindWithTag("Text").GetComponent<TextMeshProUGUI>().text = $"Score: {score}\nTime: {timer:F1}";
+        timer -= Time.deltaTime;
     }
 
     private void InitStartScene()
@@ -40,7 +52,20 @@ public class GameScript : MonoBehaviour
         ClearText();
         Instantiate(gameplayText, GameObject.Find("Canvas").transform);
         player = Instantiate(playerPrefab, new Vector3(0, -4), Quaternion.identity);
-        timer = 30;
+        timer = 5;
+        score = 0;
+    }
+
+    private void InitEndScene()
+    {
+        scene = "end";
+        ClearText();
+        Destroy(player);
+        var text = Instantiate(endText, GameObject.Find("Canvas").transform);
+        var won = score >= 5;
+        var wonText = won ? "won" : "lost";
+        var howToWin = won ? "" : "Get at least 5 points to win.\n";
+        text.GetComponent<TextMeshProUGUI>().text = $"Game over\nScore: {score}\nYou {wonText}!\n{howToWin}Press ENTER to restart.";
     }
 
     private void HandleInput()
@@ -62,6 +87,10 @@ public class GameScript : MonoBehaviour
                     pos.x = Mathf.Clamp(pos.x, -8, 8);
                     player.GetComponent<Transform>().position = pos;
                 }
+                break;
+            case "end":
+                if (Input.GetKeyDown(KeyCode.Return))
+                    InitGameplayScene();
                 break;
         }
     }

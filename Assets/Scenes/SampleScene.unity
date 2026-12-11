@@ -541,6 +541,7 @@ MonoBehaviour:
   startText: {fileID: 8539514489974806971, guid: b3014a5e5a112fd408ee0d8bab97c8dc, type: 3}
   gameplayText: {fileID: 2657713348449317986, guid: 681ba0027a7328a4c8aecfd8733cc95c, type: 3}
   playerPrefab: {fileID: 554519424952002808, guid: b346f77d5fcf4d64b8db213a4cebbcab, type: 3}
+  endText: {fileID: 1963524030268854468, guid: 80eac7d731ada61489c8da832bb3fab6, type: 3}
 --- !u!4 &1860947251
 Transform:
   m_ObjectHideFlags: 0
