@@ -10,17 +10,26 @@ public class GameScript : MonoBehaviour
     public GameObject playerPrefab;
     GameObject player;
     private const float playerMovementSpeed = 5;
+    private const float presentMovementSpeed = 5;
+    private const float coalMovementSpeed = 7;
 
     public GameObject endText;
 
+    public GameObject presentPrefab;
+    public GameObject coalPrefab;
+
+    readonly List<GameObject> presents = new();
+    readonly List<GameObject> coalLumps = new();
+
     float timer;
     uint score;
+    float spawnTimer;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        InitStartScene();
-        // InitGameplayScene();
+        // InitStartScene();
+        InitGameplayScene();
     }
 
     // Update is called once per frame
@@ -36,7 +45,30 @@ public class GameScript : MonoBehaviour
         if (timer <= 0)
             InitEndScene();
         GameObject.FindWithTag("Text").GetComponent<TextMeshProUGUI>().text = $"Score: {score}\nTime: {timer:F1}";
+        if (spawnTimer <= 0)
+        {
+            var isCoal = Random.value < 0.25;
+            var pos = new Vector3(Random.Range(-8f, 8f), 4);
+            if (isCoal)
+            {
+                var coalLump = Instantiate(coalPrefab, pos, Quaternion.identity);
+                coalLumps.Add(coalLump);
+            }
+            else
+            {
+                var present = Instantiate(presentPrefab, pos, Quaternion.identity);
+                presents.Add(present);
+            }
+            spawnTimer = 1;
+        }
+        foreach (var present in presents)
+            present.GetComponent<Transform>().position += Vector3.down * Time.deltaTime * presentMovementSpeed;
+        foreach (var coalLump in coalLumps)
+            coalLump.GetComponent<Transform>().position += Vector3.down * Time.deltaTime * coalMovementSpeed;
+
         timer -= Time.deltaTime;
+        spawnTimer -= Time.deltaTime;
+        // Debug.Log(spawnTimer);
     }
 
     private void InitStartScene()
@@ -53,6 +85,7 @@ public class GameScript : MonoBehaviour
         Instantiate(gameplayText, GameObject.Find("Canvas").transform);
         player = Instantiate(playerPrefab, new Vector3(0, -4), Quaternion.identity);
         timer = 5;
+        spawnTimer = 1;
         score = 0;
     }
 
@@ -61,6 +94,12 @@ public class GameScript : MonoBehaviour
         scene = "end";
         ClearText();
         Destroy(player);
+        foreach (var present in presents)
+            Destroy(present);
+        foreach (var coalLump in coalLumps)
+            Destroy(coalLump);
+        presents.Clear();
+        coalLumps.Clear();
         var text = Instantiate(endText, GameObject.Find("Canvas").transform);
         var won = score >= 5;
         var wonText = won ? "won" : "lost";
