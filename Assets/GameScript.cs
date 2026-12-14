@@ -18,18 +18,18 @@ public class GameScript : MonoBehaviour
     public GameObject presentPrefab;
     public GameObject coalPrefab;
 
-    readonly List<GameObject> presents = new();
-    readonly List<GameObject> coalLumps = new();
+    public readonly List<GameObject> presents = new();
+    public readonly List<GameObject> coalLumps = new();
 
-    float timer;
-    uint score;
+    public float timer;
+    public uint score;
     float spawnTimer;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        // InitStartScene();
-        InitGameplayScene();
+        InitStartScene();
+        // InitGameplayScene();
     }
 
     // Update is called once per frame
@@ -84,7 +84,7 @@ public class GameScript : MonoBehaviour
         ClearText();
         Instantiate(gameplayText, GameObject.Find("Canvas").transform);
         player = Instantiate(playerPrefab, new Vector3(0, -4), Quaternion.identity);
-        timer = 5;
+        timer = 30;
         spawnTimer = 1;
         score = 0;
     }
@@ -101,9 +101,9 @@ public class GameScript : MonoBehaviour
         presents.Clear();
         coalLumps.Clear();
         var text = Instantiate(endText, GameObject.Find("Canvas").transform);
-        var won = score >= 5;
+        var won = score >= 10;
         var wonText = won ? "won" : "lost";
-        var howToWin = won ? "" : "Get at least 5 points to win.\n";
+        var howToWin = won ? "" : "Get at least 10 points to win.\n";
         text.GetComponent<TextMeshProUGUI>().text = $"Game over\nScore: {score}\nYou {wonText}!\n{howToWin}Press ENTER to restart.";
     }
 
