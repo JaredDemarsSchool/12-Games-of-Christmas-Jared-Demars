@@ -43,7 +43,7 @@ public class GameScript : MonoBehaviour
     private void UpdateGameplayScene()
     {
         if (timer <= 0)
-            InitEndScene();
+            InitEndScene(score >= 10);
         GameObject.FindWithTag("Text").GetComponent<TextMeshProUGUI>().text = $"Score: {score}\nTime: {timer:F1}";
         if (spawnTimer <= 0)
         {
@@ -89,7 +89,7 @@ public class GameScript : MonoBehaviour
         score = 0;
     }
 
-    private void InitEndScene()
+    private void InitEndScene(bool won)
     {
         scene = "end";
         ClearText();
@@ -101,7 +101,7 @@ public class GameScript : MonoBehaviour
         presents.Clear();
         coalLumps.Clear();
         var text = Instantiate(endText, GameObject.Find("Canvas").transform);
-        var won = score >= 10;
+        // var won = score >= 10;
         var wonText = won ? "won" : "lost";
         var howToWin = won ? "" : "Get at least 10 points to win.\n";
         text.GetComponent<TextMeshProUGUI>().text = $"Game over\nScore: {score}\nYou {wonText}!\n{howToWin}Press ENTER to restart.";
